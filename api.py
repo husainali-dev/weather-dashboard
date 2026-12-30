@@ -3,11 +3,9 @@ import requests
 GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search"
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 
-
 class LocationNotFoundError(Exception):
     """Raised when no city matches the search."""
     pass
-
 
 def find_location(city_name):
     """Looks up a city and returns its information (name, latitude, longitude...)."""
@@ -22,7 +20,7 @@ def find_location(city_name):
 
 def get_forecast(latitude, longitude):
     """Gets the current weather for a location."""
-    params = {"latitude": latitude, "longitude": longitude, "current": "temperature_2m,relative_humidity_2m,wind_speed_10m", "timezone": "auto",}
+    params = {"latitude": latitude, "longitude": longitude, "current": "temperature_2m,relative_humidity_2m,wind_speed_10m", "timezone": "auto", "daily": "temperature_2m_max,temperature_2m_min", "forecast_days": 7,}
     response = requests.get(FORECAST_URL, params=params)
     return response.json()
 
@@ -37,3 +35,13 @@ print(f"Weather in {city['name']}, {city['country']}")
 print(f"  Temperature: {current['temperature_2m']}°C")
 print(f"  Humidity:    {current['relative_humidity_2m']}%")
 print(f"  Wind:        {current['wind_speed_10m']} km/h")
+
+daily = weather["daily"]
+
+print()
+print("7-day forecast:")
+for i in range(len(daily["time"])):
+    day = daily["time"][i]
+    high = daily["temperature_2m_max"][i]
+    low = daily["temperature_2m_min"][i]
+    print(f"  {day}   High: {high}°C   Low: {low}°C")
