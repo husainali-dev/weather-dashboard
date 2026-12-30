@@ -1,6 +1,7 @@
 import requests
 
 GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search"
+FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 
 
 class LocationNotFoundError(Exception):
@@ -19,10 +20,20 @@ def find_location(city_name):
         raise LocationNotFoundError(f"No city found matching '{city_name}'.")
     return results[0]
 
+def get_forecast(latitude, longitude):
+    """Gets the current weather for a location."""
+    params = {"latitude": latitude, "longitude": longitude, "current": "temperature_2m,relative_humidity_2m,wind_speed_10m", "timezone": "auto",}
+    response = requests.get(FORECAST_URL, params=params)
+    return response.json()
+
 
 # Try it out
-try:
-    city = find_location("Toronwadat")
-    print(city["name"], city["latitude"], city["longitude"])
-except LocationNotFoundError as error:
-    print("Error:", error)
+city = find_location("Ottawa")
+weather = get_forecast(city["latitude"], city["longitude"])
+
+current = weather["current"]
+
+print(f"Weather in {city['name']}, {city['country']}")
+print(f"  Temperature: {current['temperature_2m']}°C")
+print(f"  Humidity:    {current['relative_humidity_2m']}%")
+print(f"  Wind:        {current['wind_speed_10m']} km/h")
