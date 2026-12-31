@@ -1,4 +1,5 @@
 import requests
+import matplotlib.pyplot as plt
 
 GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search"
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
@@ -44,6 +45,22 @@ def show_weather(city_name):
         high = daily["temperature_2m_max"][i]
         low = daily["temperature_2m_min"][i]
         print(f"  {day}   High: {high}°C   Low: {low}°C")
+    
+    show_chart(city["name"], daily)
+    
+def show_chart(city_name, daily):
+    days = daily["time"]
+    highs = daily["temperature_2m_max"]
+    lows = daily["temperature_2m_min"]
+    
+    plt.plot(days, highs, marker="o", label="High")
+    plt.plot(days, lows, marker="o", label="Low")
+    
+    plt.title(f"7-Day Forecast for {city_name}")
+    plt.xlabel("Day")
+    plt.ylabel("Temperature (°C)")
+    plt.legend()
+    plt.show()    
     
 def main():
     print("Weather Dashboard (type q to quit)")
