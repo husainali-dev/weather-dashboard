@@ -12,6 +12,7 @@ def find_location(city_name):
     """Looks up a city and returns its information (name, latitude, longitude...)."""
     params = {"name": city_name, "count": 1}
     response = requests.get(GEOCODING_URL, params=params)
+    response = requests.get(GEOCODING_URL, params=params, timeout=10)
     data = response.json()
 
     results = data.get("results")
@@ -23,6 +24,7 @@ def get_forecast(latitude, longitude):
     """Gets the current weather for a location."""
     params = {"latitude": latitude, "longitude": longitude, "current": "temperature_2m,relative_humidity_2m,wind_speed_10m", "timezone": "auto", "daily": "temperature_2m_max,temperature_2m_min", "forecast_days": 7,}
     response = requests.get(FORECAST_URL, params=params)
+    response = requests.get(FORECAST_URL, params=params, timeout=10)
     return response.json()
 
 
@@ -76,5 +78,7 @@ def main():
             show_weather(city_name)
         except LocationNotFoundError as error:
             print("Error:", error)
+        except requests.exceptions.RequestException:
+            print("Error: Could not connect to the weather service. Check your internet connection.")        
 
 main()
