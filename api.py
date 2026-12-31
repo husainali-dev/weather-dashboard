@@ -26,22 +26,23 @@ def get_forecast(latitude, longitude):
 
 
 # Try it out
-city = find_location("Ottawa")
-weather = get_forecast(city["latitude"], city["longitude"])
-
-current = weather["current"]
-
-print(f"Weather in {city['name']}, {city['country']}")
-print(f"  Temperature: {current['temperature_2m']}°C")
-print(f"  Humidity:    {current['relative_humidity_2m']}%")
-print(f"  Wind:        {current['wind_speed_10m']} km/h")
-
-daily = weather["daily"]
-
-print()
-print("7-day forecast:")
-for i in range(len(daily["time"])):
-    day = daily["time"][i]
-    high = daily["temperature_2m_max"][i]
-    low = daily["temperature_2m_min"][i]
-    print(f"  {day}   High: {high}°C   Low: {low}°C")
+def show_weather(city_name):
+    city = find_location(city_name)
+    weather = get_forecast(city["latitude"], city["longitude"])
+    
+    current = weather["current"]
+    print(f"Weather in {city['name']}, {city['country']}")
+    print(f"  Temperature: {current['temperature_2m']}°C")
+    print(f"  Humidity:    {current['relative_humidity_2m']}%")
+    print(f"  Wind:        {current['wind_speed_10m']} km/h")
+    
+    daily = weather["daily"]
+    print()
+    print("7-day forecast:")
+    for i in range(len(daily["time"])):
+        day = daily["time"][i]
+        high = daily["temperature_2m_max"][i]
+        low = daily["temperature_2m_min"][i]
+        print(f"  {day}   High: {high}°C   Low: {low}°C")
+    
+show_weather("Ottawa")    
