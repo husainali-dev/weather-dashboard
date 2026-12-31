@@ -45,4 +45,19 @@ def show_weather(city_name):
         low = daily["temperature_2m_min"][i]
         print(f"  {day}   High: {high}°C   Low: {low}°C")
     
-show_weather("Ottawa")    
+def main():
+    print("Weather Dashboard (type q to quit)")
+
+    while True:
+        city_name = input("\nEnter a city: ")
+
+        if city_name == "q":
+            print("Goodbye!")
+            break
+
+        try:
+            show_weather(city_name)
+        except LocationNotFoundError as error:
+            print("Error:", error)
+
+main()
